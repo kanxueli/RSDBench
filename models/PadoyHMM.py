@@ -1,4 +1,4 @@
-"""Simplified Padoy 2012 — tool-signal HMM → phase → reference RSD.
+"""Padoy 2012 — tool-signal HMM → phase → reference RSD.
 
 Improvements over the first cut:
   - topology: seq (stay/next only) or lr (upper-triangular)
