@@ -54,7 +54,7 @@ class ExpCataNet(ExpRSD):
     def _stage_cfg(self) -> Dict[str, Any]:
         m = self.configs.get("model") or {}
         stages = self.configs.get("stages") or m.get("stages") or {}
-        # Defaults =        rnn_epochs = list(stages.get("rnn_epochs", [50, 20, 80]))
+        rnn_epochs = list(stages.get("rnn_epochs", [50, 20, 80]))
         rp = stages.get("rnn_patience", [15, 10, 15])
         if isinstance(rp, (list, tuple)):
             rnn_patiences = [int(x) for x in rp]
