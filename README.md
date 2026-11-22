@@ -27,8 +27,6 @@ Evaluation results from the survey (**Table 5** / **Fig. 15**): mean ± SD acros
 
 A machine-readable copy is also kept in [`results/leaderboard.md`](./results/leaderboard.md) (refresh with `python -u scripts/collect_results.py` after local runs).
 
-**Compared models of this leaderboard.** ☑ = code included in this repo. Links point to the **original papers**.
-
 **Baselines**
 - [x] **NaiveMean / NaiveMedian** — time-only constant predictors
 - [x] **ConditionalMedian / BayesianAverage / BayesianConditional** — time-only / surgeon-conditioned references used in the survey
