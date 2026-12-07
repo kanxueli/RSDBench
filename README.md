@@ -170,10 +170,10 @@ RSDBench/
 If you find this repository or the benchmark useful, please cite the survey (this codebase accompanies the paper), and cite the original papers of the methods you compare.
 
 ```bibtex
-@article{Li2025AnatomySurgicalTime,
+@article{Li2026AnatomySurgicalTime,
   title   = {The Anatomy of Surgical Time: A Survey and Benchmark of Remaining Surgery Duration Prediction with Deep Learning},
   author  = {Li, Kanxue and Jing, Yongcheng and Yu, Baosheng and Zhan, Yibing and Chen, Xi and Liang, Siyuan and Du, Bo and Tao, Dacheng},
-  journal = {},
+  journal = {Under Review},
   year    = {2026}
 }
 ```
