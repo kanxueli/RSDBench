@@ -172,7 +172,7 @@ If you find this repository or the benchmark useful, please cite the survey (thi
 ```bibtex
 @article{Li2026AnatomySurgicalTime,
   title   = {The Anatomy of Surgical Time: A Survey and Benchmark of Remaining Surgery Duration Prediction with Deep Learning},
-  author  = {Li, Kanxue and Jing, Yongcheng and Yu, Baosheng and Zhan, Yibing and Yu, Cui and Chen, Xi and Liang, Siyuan and Du, Bo and Tao, Dacheng},
+  author  = {Li, Kanxue and Jing, Yongcheng and Yu, Baosheng and Zhan, Yibing and Cui, Yu and Chen, Xi and Liang, Siyuan and Du, Bo and Tao, Dacheng},
   journal = {Under Review},
   year    = {2026}
 }
