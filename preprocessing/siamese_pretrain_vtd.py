@@ -104,7 +104,8 @@ def main():
     ap.add_argument("--repeat", type=int, default=0)
     ap.add_argument("--data_root", default=default_data_root())
     ap.add_argument("--out_dir", default=None)
-    ap.add_argument("--epochs", type=int, default=5)
+    ap.add_argument("--epochs", type=int, default=20)
+    ap.add_argument("--patience", type=int, default=10, help="early-stop on val accuracy (0 = run all epochs)")
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--pairs_per_video", type=int, default=128)
@@ -149,6 +150,8 @@ def main():
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
 
     best = 0.0
+    bad = 0
+    patience = int(args.patience)
     history = []
     print(f"[siamese] train={len(train_ids)} val={len(val_ids)} test_heldout={len(test_ids)} → {out_dir}")
     for ep in range(args.epochs):
@@ -177,6 +180,7 @@ def main():
         print(f"[ep {ep+1}] loss={total/max(n,1):.4f} val_acc={acc:.4f}")
         if acc >= best:
             best = acc
+            bad = 0
             cpu_sd = {k: v.detach().cpu() for k, v in model.trunk.state_dict().items()}
             torch.save(
                 {
@@ -192,6 +196,11 @@ def main():
                 out_dir / "siamese_alexnet.pth",
             )
             print(f"  saved → {out_dir / 'siamese_alexnet.pth'}")
+        elif patience > 0:
+            bad += 1
+            if bad >= patience:
+                print(f"[early_stop] siamese epoch={ep+1} best_val_acc={best:.4f}", flush=True)
+                break
     (out_dir / "history.json").write_text(json.dumps(history, indent=2))
     print(f"[done] best_val_acc={best:.4f}")
 

@@ -341,12 +341,12 @@ def main():
         action="store_true",
         help="Allow old video01-40 FT (NOT fair vs cholec80_main). Default off.",
     )
-    ap.add_argument("--epochs", type=int, default=20, help="max epochs (early-stop may finish earlier)")
+    ap.add_argument("--epochs", type=int, default=30, help="max epochs (early-stop may finish earlier)")
     ap.add_argument(
         "--patience",
         type=int,
-        default=10,
-        help="early-stop patience on val (0 disables; default 10)",
+        default=15,
+        help="early-stop patience on val (0 disables; default 15)",
     )
     ap.add_argument("--batch_size", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
